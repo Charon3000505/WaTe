@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../bloc/search/search_cubit.dart';
 import '../../bloc/search/search_state.dart';
 import '../../core/theme/reelplay_theme.dart';
@@ -39,7 +40,16 @@ class _SearchViewState extends State<_SearchView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Discover & Search')),
+      appBar: AppBar(
+        title: const Text(
+          'ARCHIVE CATALOG',
+          style: TextStyle(
+            fontFamily: 'serif',
+            letterSpacing: 2,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
       body: Column(
         children: [
           Padding(
@@ -51,10 +61,9 @@ class _SearchViewState extends State<_SearchView> {
                 setState(() {});
                 context.read<SearchCubit>().onQueryChanged(value);
               },
-              onSubmitted: (value) =>
-                  context.read<SearchCubit>().search(value),
+              onSubmitted: (value) => context.read<SearchCubit>().search(value),
               decoration: InputDecoration(
-                hintText: 'Search movies by title...',
+                hintText: 'Look up a title in the archive...',
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _controller.text.isNotEmpty
                     ? IconButton(
@@ -123,25 +132,35 @@ class _SearchViewState extends State<_SearchView> {
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
-                            childAspectRatio: 0.58,
+                            // Poster cards have a fixed 225px artwork height plus
+                            // title/year text, so give narrow mobile cells enough
+                            // vertical room instead of letting Flutter clip/overflow.
+                            childAspectRatio: 0.55,
                             crossAxisSpacing: 14,
                             mainAxisSpacing: 16,
                           ),
                       itemCount: state.results.length,
                       itemBuilder: (context, index) {
                         final movie = state.results[index];
-                        return MoviePosterCard(
-                          movie: movie,
-                          width: double.infinity,
-                          height: 225,
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => MovieDetailScreen(
-                                movieId: movie.id,
-                                initialTitle: movie.title,
+                        return LayoutBuilder(
+                          builder: (context, constraints) {
+                            final posterHeight = (constraints.maxWidth * 1.35)
+                                .clamp(180.0, 225.0)
+                                .toDouble();
+                            return MoviePosterCard(
+                              movie: movie,
+                              width: double.infinity,
+                              height: posterHeight,
+                              onTap: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => MovieDetailScreen(
+                                    movieId: movie.id,
+                                    initialTitle: movie.title,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
+                            );
+                          },
                         );
                       },
                     );

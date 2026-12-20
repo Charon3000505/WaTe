@@ -55,6 +55,12 @@ class TmdbDioClient {
     String path, {
     Map<String, dynamic>? queryParameters,
   }) async {
+    if (!EnvConfig.hasCredentials) {
+      throw const TmdbException(
+        'TMDB credentials are not configured. Add a read access token or API key to .env.',
+      );
+    }
+
     try {
       final response = await dio.get<dynamic>(
         path,

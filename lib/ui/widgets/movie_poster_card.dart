@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/constants/tmdb_endpoints.dart';
 import '../../core/theme/reelplay_theme.dart';
 import '../../model/movie_summary.dart';
@@ -34,22 +35,47 @@ class MoviePosterCard extends StatelessWidget {
                 Container(
                   width: width,
                   height: height,
+                  margin: const EdgeInsets.only(left: 3, top: 3),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: ReelPlayTheme.borderSubtle),
-                    boxShadow: [
+                    color: ReelPlayTheme.accentGold,
+                    border: Border.all(
+                      color: ReelPlayTheme.accentGold,
+                      width: 2,
+                    ),
+                    boxShadow: const [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        blurRadius: 12,
-                        offset: const Offset(0, 6),
+                        color: Color(0x55000000),
+                        blurRadius: 5,
+                        offset: Offset(3, 4),
                       ),
                     ],
                   ),
                   child: TmdbImage(
                     imageUrl: posterUrl,
-                    width: width,
-                    height: height,
-                    borderRadius: BorderRadius.circular(14),
+                    width: width - 7,
+                    height: height - 7,
+                    borderRadius: BorderRadius.zero,
+                  ),
+                ),
+                Positioned(
+                  left: 3,
+                  top: 3,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 5,
+                      vertical: 3,
+                    ),
+                    color: ReelPlayTheme.primaryRed,
+                    child: const Text(
+                      'RENTAL',
+                      style: TextStyle(
+                        color: ReelPlayTheme.textPrimary,
+                        fontFamily: 'serif',
+                        fontSize: 7,
+                        letterSpacing: 1,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ),
                 Positioned(
@@ -61,10 +87,11 @@ class MoviePosterCard extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.72),
-                      borderRadius: BorderRadius.circular(8),
+                      color: ReelPlayTheme.accentCoral,
+                      borderRadius: BorderRadius.zero,
                       border: Border.all(
-                        color: ReelPlayTheme.accentGold.withValues(alpha: 0.4),
+                        color: ReelPlayTheme.primaryRed,
+                        width: 1,
                       ),
                     ),
                     child: Row(
@@ -72,15 +99,16 @@ class MoviePosterCard extends StatelessWidget {
                       children: [
                         const Icon(
                           Icons.star_rounded,
-                          color: ReelPlayTheme.accentGold,
+                          color: ReelPlayTheme.primaryRed,
                           size: 13,
                         ),
                         const SizedBox(width: 3),
                         Text(
                           movie.voteAverage.toStringAsFixed(1),
                           style: const TextStyle(
-                            color: ReelPlayTheme.textPrimary,
+                            color: ReelPlayTheme.primaryRed,
                             fontSize: 11,
+                            fontFamily: 'serif',
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -96,7 +124,9 @@ class MoviePosterCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontFamily: 'serif',
                 fontSize: 13.5,
+                fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 2),

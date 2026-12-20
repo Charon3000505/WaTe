@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 import 'bloc/home/home_cubit.dart';
 import 'core/network/tmdb_dio_client.dart';
 import 'core/theme/reelplay_theme.dart';
@@ -26,7 +27,7 @@ class ReelPlayApp extends StatelessWidget {
       child: BlocProvider(
         create: (_) => HomeCubit(repository)..loadHome(),
         child: MaterialApp(
-          title: 'ReelPlay',
+          title: 'WaTe',
           debugShowCheckedModeBanner: false,
           theme: ReelPlayTheme.darkTheme,
           home: const MainShell(),

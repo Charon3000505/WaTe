@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../bloc/category_movies/category_movies_state.dart';
 import '../../bloc/home/home_cubit.dart';
 import '../../bloc/home/home_state.dart';
@@ -49,25 +50,59 @@ class HomeScreen extends StatelessWidget {
                   title: Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(6),
+                        width: 38,
+                        height: 38,
                         decoration: BoxDecoration(
                           color: ReelPlayTheme.primaryRed,
-                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: ReelPlayTheme.accentGold,
+                            width: 2,
+                          ),
+                          borderRadius: BorderRadius.circular(2),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0xAA000000),
+                              blurRadius: 4,
+                              offset: Offset(2, 3),
+                            ),
+                          ],
                         ),
-                        child: const Icon(
-                          Icons.play_arrow_rounded,
-                          color: Colors.white,
-                          size: 18,
+                        alignment: Alignment.center,
+                        child: const Text(
+                          '▶',
+                          style: TextStyle(
+                            color: ReelPlayTheme.accentGold,
+                            fontSize: 16,
+                            height: 1,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10),
-                      const Text(
-                        'ReelPlay',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 22,
-                          letterSpacing: -0.5,
-                        ),
+                      const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'WaTe',
+                            style: TextStyle(
+                              fontFamily: 'serif',
+                              fontWeight: FontWeight.w800,
+                              fontSize: 23,
+                              letterSpacing: 4,
+                              height: 0.9,
+                            ),
+                          ),
+                          Text(
+                            'EST. 1978  •  FILM RENTAL',
+                            style: TextStyle(
+                              fontFamily: 'serif',
+                              color: ReelPlayTheme.accentGold,
+                              fontSize: 8,
+                              letterSpacing: 1.3,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -87,9 +122,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 if (state.genres.isNotEmpty)
-                  SliverToBoxAdapter(
-                    child: _GenreBar(state: state),
-                  ),
+                  SliverToBoxAdapter(child: _GenreBar(state: state)),
                 if (state.selectedGenreId != null)
                   SliverToBoxAdapter(
                     child: _SelectedGenreSection(
@@ -157,10 +190,8 @@ class HomeScreen extends StatelessWidget {
   void _openDetail(BuildContext context, MovieSummary movie) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => MovieDetailScreen(
-          movieId: movie.id,
-          initialTitle: movie.title,
-        ),
+        builder: (_) =>
+            MovieDetailScreen(movieId: movie.id, initialTitle: movie.title),
       ),
     );
   }
@@ -227,10 +258,7 @@ class _SelectedGenreSection extends StatelessWidget {
   final HomeState state;
   final ValueChanged<MovieSummary> onMovieTap;
 
-  const _SelectedGenreSection({
-    required this.state,
-    required this.onMovieTap,
-  });
+  const _SelectedGenreSection({required this.state, required this.onMovieTap});
 
   @override
   Widget build(BuildContext context) {

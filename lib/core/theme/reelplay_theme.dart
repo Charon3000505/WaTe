@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 class ReelPlayTheme {
   ReelPlayTheme._();
 
-  static const Color background = Color(0xFF0A0B0F);
-  static const Color surface = Color(0xFF12141C);
-  static const Color surfaceElevated = Color(0xFF1A1D28);
-  static const Color surfaceHighlight = Color(0xFF232736);
-  static const Color primaryRed = Color(0xFFE50914);
-  static const Color accentGold = Color(0xFFF5C518);
-  static const Color accentCoral = Color(0xFFFF6B4A);
-  static const Color textPrimary = Color(0xFFF5F6FA);
-  static const Color textSecondary = Color(0xFFA0A5B8);
-  static const Color textMuted = Color(0xFF6B7085);
-  static const Color borderSubtle = Color(0x1FFFFFFF);
+  static const Color background = Color(0xFF11140F);
+  static const Color surface = Color(0xFF1E251C);
+  static const Color surfaceElevated = Color(0xFF2B3024);
+  static const Color surfaceHighlight = Color(0xFF3C4230);
+  static const Color primaryRed = Color(0xFF8F2F2A);
+  static const Color accentGold = Color(0xFFC8A96A);
+  static const Color accentCoral = Color(0xFFE0D1AD);
+  static const Color textPrimary = Color(0xFFE9DFC2);
+  static const Color textSecondary = Color(0xFFBEAF89);
+  static const Color textMuted = Color(0xFF81765F);
+  static const Color borderSubtle = Color(0x66C8A96A);
 
   static ThemeData get darkTheme {
     final colorScheme = const ColorScheme.dark(
@@ -48,7 +48,7 @@ class ReelPlayTheme {
         color: surfaceElevated,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(3),
           side: const BorderSide(color: borderSubtle),
         ),
       ),
@@ -61,7 +61,7 @@ class ReelPlayTheme {
           fontWeight: FontWeight.w500,
         ),
         side: const BorderSide(color: borderSubtle),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -70,15 +70,15 @@ class ReelPlayTheme {
         prefixIconColor: textSecondary,
         suffixIconColor: textSecondary,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(3),
           borderSide: const BorderSide(color: borderSubtle),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(3),
           borderSide: const BorderSide(color: borderSubtle),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(3),
           borderSide: const BorderSide(color: primaryRed, width: 1.5),
         ),
       ),
@@ -107,15 +107,8 @@ class ReelPlayTheme {
           fontSize: 15,
           fontWeight: FontWeight.w600,
         ),
-        bodyMedium: TextStyle(
-          color: textSecondary,
-          fontSize: 14,
-          height: 1.5,
-        ),
-        bodySmall: TextStyle(
-          color: textMuted,
-          fontSize: 12,
-        ),
+        bodyMedium: TextStyle(color: textSecondary, fontSize: 14, height: 1.5),
+        bodySmall: TextStyle(color: textMuted, fontSize: 12),
       ),
     );
   }

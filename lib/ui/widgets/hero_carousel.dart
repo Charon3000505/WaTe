@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/constants/tmdb_endpoints.dart';
 import '../../core/theme/reelplay_theme.dart';
 import '../../model/movie_summary.dart';
@@ -56,18 +57,61 @@ class _HeroCarouselState extends State<HeroCarousel> {
                   fit: StackFit.expand,
                   children: [
                     TmdbImage(imageUrl: imageUrl, fit: BoxFit.cover),
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              const Color(0x33221110),
+                              ReelPlayTheme.primaryRed.withValues(alpha: 0.12),
+                              ReelPlayTheme.background.withValues(alpha: 0.88),
+                            ],
+                            stops: const [0, 0.55, 1],
+                          ),
+                        ),
+                      ),
+                    ),
                     Container(
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            Color(0x660A0B0F),
-                            Color(0x220A0B0F),
-                            Color(0xCC0A0B0F),
+                            Colors.transparent,
+                            const Color(0x6609070F),
+                            ReelPlayTheme.background.withValues(alpha: 0.96),
                             ReelPlayTheme.background,
                           ],
                           stops: [0.0, 0.35, 0.78, 1.0],
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 18,
+                      right: 18,
+                      child: Transform.rotate(
+                        angle: 0.08,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: ReelPlayTheme.accentGold,
+                            border: Border.all(color: Colors.black, width: 3),
+                          ),
+                          child: const Text(
+                            'COUNTER PICK',
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 11,
+                              fontFamily: 'serif',
+                              letterSpacing: 1,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -87,13 +131,18 @@ class _HeroCarouselState extends State<HeroCarousel> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: ReelPlayTheme.primaryRed,
-                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: Colors.black,
+                                    width: 2,
+                                  ),
+                                  borderRadius: BorderRadius.zero,
                                 ),
                                 child: const Text(
-                                  'NOW PLAYING',
+                                  'NOW ON THE SHELF',
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: Colors.black,
                                     fontSize: 10,
+                                    fontFamily: 'serif',
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 1.0,
                                   ),
@@ -129,7 +178,11 @@ class _HeroCarouselState extends State<HeroCarousel> {
                             movie.title,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.displaySmall,
+                            style: Theme.of(context).textTheme.displaySmall
+                                ?.copyWith(
+                                  fontFamily: 'serif',
+                                  color: ReelPlayTheme.textPrimary,
+                                ),
                           ),
                           const SizedBox(height: 6),
                           Text(
@@ -137,9 +190,7 @@ class _HeroCarouselState extends State<HeroCarousel> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: ReelPlayTheme.textSecondary,
-                                ),
+                                ?.copyWith(color: ReelPlayTheme.textSecondary),
                           ),
                           const SizedBox(height: 14),
                           Row(
@@ -153,8 +204,12 @@ class _HeroCarouselState extends State<HeroCarousel> {
                                     horizontal: 18,
                                     vertical: 11,
                                   ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
+                                  side: const BorderSide(
+                                    color: Colors.black,
+                                    width: 3,
+                                  ),
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.zero,
                                   ),
                                 ),
                                 icon: const Icon(
@@ -163,7 +218,11 @@ class _HeroCarouselState extends State<HeroCarousel> {
                                 ),
                                 label: const Text(
                                   'Explore Movie',
-                                  style: TextStyle(fontWeight: FontWeight.w700),
+                                  style: TextStyle(
+                                    color: ReelPlayTheme.textPrimary,
+                                    fontFamily: 'serif',
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ],
